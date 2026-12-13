@@ -31,6 +31,25 @@ class Test_Discovery extends \WP_UnitTestCase {
 	}
 
 	/**
+	 * The OpenSearch namespace is added to the Atom feeds only.
+	 *
+	 * @covers ::add_feed_namespaces
+	 */
+	public function test_add_feed_namespaces() {
+		foreach ( array( 'atom', 'atom-comments' ) as $type ) {
+			$this->assertSame(
+				array( 'opensearch' => 'http://a9.com/-/spec/opensearch/1.1/' ),
+				\OpenSearchDocument\Discovery::add_feed_namespaces( array(), $type ),
+				$type
+			);
+		}
+
+		foreach ( array( 'rss2', 'rss2-comments', 'rdf' ) as $type ) {
+			$this->assertSame( array(), \OpenSearchDocument\Discovery::add_feed_namespaces( array(), $type ), $type );
+		}
+	}
+
+	/**
 	 * The XRD link is added to host-meta and WebFinger.
 	 *
 	 * @covers ::add_xrd_links
