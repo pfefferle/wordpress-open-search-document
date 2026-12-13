@@ -3,8 +3,8 @@
  * Plugin Name: Open Search Document
  * Plugin URI: https://github.com/pfefferle/wordpress-open-search-document/
  * Description: Lets browsers search your site straight from the address bar. Adds an OpenSearch description document with search suggestions.
- * Version: 4.2.0
- * Requires at least: 6.4
+ * Version: 4.3.0
+ * Requires at least: 7.2
  * Requires PHP: 7.4
  * Author: Matthias Pfefferle
  * Author URI: https://notiz.blog/
@@ -19,7 +19,7 @@ namespace OpenSearchDocument;
 
 \defined( 'ABSPATH' ) || exit;
 
-\define( 'OPEN_SEARCH_DOCUMENT_VERSION', '4.2.0' );
+\define( 'OPEN_SEARCH_DOCUMENT_VERSION', '4.3.0' );
 \define( 'OPEN_SEARCH_DOCUMENT_PLUGIN_DIR', \plugin_dir_path( __FILE__ ) );
 \define( 'OPEN_SEARCH_DOCUMENT_PLUGIN_FILE', __FILE__ );
 
