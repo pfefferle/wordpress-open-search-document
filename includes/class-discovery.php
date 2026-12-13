@@ -19,7 +19,7 @@ class Discovery {
 		\add_action( 'wp_head', array( static::class, 'add_head' ) );
 		\add_action( 'atom_head', array( static::class, 'add_head' ) );
 		\add_action( 'rss2_head', array( static::class, 'add_rss_head' ) );
-		\add_action( 'atom_ns', array( static::class, 'add_atom_namespace' ) );
+		\add_filter( 'wp_feed_namespaces', array( static::class, 'add_feed_namespaces' ), 10, 2 );
 
 		\add_filter( 'host_meta', array( static::class, 'add_xrd_links' ) );
 		\add_filter( 'webfinger_user_data', array( static::class, 'add_xrd_links' ) );
@@ -62,10 +62,19 @@ class Discovery {
 	}
 
 	/**
-	 * Atom namespace.
+	 * Add the OpenSearch namespace to the namespaces of the Atom feeds.
+	 *
+	 * @param array  $namespaces Array of namespace URIs, keyed by their prefix.
+	 * @param string $type       Type of feed.
+	 *
+	 * @return array The namespaces.
 	 */
-	public static function add_atom_namespace() {
-		echo ' xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"' . PHP_EOL;
+	public static function add_feed_namespaces( $namespaces, $type ) {
+		if ( \in_array( $type, array( 'atom', 'atom-comments' ), true ) ) {
+			$namespaces['opensearch'] = 'http://a9.com/-/spec/opensearch/1.1/';
+		}
+
+		return $namespaces;
 	}
 
 	/**

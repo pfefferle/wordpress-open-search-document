@@ -3,9 +3,9 @@
 - Contributors: pfefferle, johnnoone
 - Donate link: https://notiz.blog/donate/
 - Tags: opensearch, search, browser, autodiscovery, suggestions
-- Requires at least: 6.4
+- Requires at least: 7.2
 - Tested up to: 7.2
-- Stable tag: 4.2.0
+- Stable tag: 4.3.0
 - Requires PHP: 7.4
 - License: GPL-2.0-or-later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -79,6 +79,11 @@ The `Tags` element lists the ten most used tags of your site, as keywords for th
 Yes. The `osd_xml` action runs inside the document, right before the closing tag. The `osd_ns` action lets you add namespaces to the root element.
 
 ## Changelog
+
+### 4.3.0
+
+* The OpenSearch namespace of the Atom feeds is added with the `wp_feed_namespaces` filter of WordPress 7.2, so it can not be printed twice
+* Requires WordPress 7.2
 
 ### 4.2.0
 
